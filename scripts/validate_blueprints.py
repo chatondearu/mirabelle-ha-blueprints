@@ -21,6 +21,7 @@ EXPECTED_BLUEPRINTS = [
     "automations/cover_cover.yaml",
     "automations/cover_solar_thermal_optimization.yaml",
     "automations/cover_state_tracker.yaml",
+    "automations/detached-switch-light.yaml",
     "automations/frient_keypad_with_alarmo.yaml",
     "automations/garden-irrigation-orchestrator.yaml",
     "automations/garden-zone-irrigation.yaml",

@@ -50,7 +50,7 @@ pytest packages/cover-manager/tests/test_config_flow.py -q
 | Tier | Blueprints |
 |------|------------|
 | **Smoke** (load via `use_blueprint`) | All 12 files under `blueprints/` |
-| **Behavior** (trigger → assert services) | `presence_based_lighting` (on only), `play_sound_with_volume_control`, `set_cover_position`, `cover_control`, `scheduled_bell_sound`, `create_schedule` |
+| **Behavior** (trigger → assert services) | `presence_based_lighting` (on only), `detached-switch-light`, `play_sound_with_volume_control`, `set_cover_position`, `cover_control`, `scheduled_bell_sound`, `create_schedule` |
 | **Smoke only (v1)** | `cover_solar_thermal_optimization`, `living-area-adaptive-lighting`, `frient_keypad_with_alarmo`, `cover_state_tracker`, `cover_cover`, `create-living-area-lighting-helpers` |
 
 All blueprints must use the `[CDA]` name prefix and include `blueprint.homeassistant.min_version`.
