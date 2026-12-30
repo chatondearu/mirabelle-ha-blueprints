@@ -43,6 +43,13 @@ AUTOMATION_INPUTS: dict[str, dict[str, Any]] = {
         "disarm_code": "1234",
         "notify_service": "notify.mobile_app_test",
     },
+    "detached-switch-light.yaml": {
+        "press_triggers": [
+            {"trigger": "event", "event_type": "test_press_a"},
+            {"trigger": "event", "event_type": "test_press_b"},
+        ],
+        "light_target": {"entity_id": LIGHT},
+    },
     "presence_based_lighting.yaml": {
         "presence_sensor": BINARY_SENSOR,
         "light_entity": LIGHT,

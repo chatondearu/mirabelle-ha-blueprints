@@ -1,0 +1,108 @@
+blueprint:
+  homeassistant:
+    min_version: 2025.5.3
+  name: "[CDA] 🔘 Detached Switch → Light (multi-press)"
+  description: >-
+    Drive a connected light from a wall switch wired to a relay module in
+    detach-relay mode. 1 press toggles; 2, 3 and 4 presses run your own actions.
+    5 or more presses do nothing.
+  domain: automation
+  source_url: https://github.com/chatondearu/mirabelle-ha-blueprints/blob/main/blueprints/automations/detached-switch-light.yaml
+  input:
+    press_triggers:
+      name: "Press triggers"
+      description: >-
+        Trigger(s) fired once per press or flip. Add one per switch for a two-way
+        pair; presses from all of them are counted together.
+      selector:
+        trigger:
+    light_target:
+      name: "Light(s)"
+      description: "Bulb(s) or light group toggled by a single press"
+      selector:
+        target:
+          entity:
+            domain: light
+    double_press_actions:
+      name: "2 presses"
+      default: []
+      selector:
+        action:
+    triple_press_actions:
+      name: "3 presses"
+      default: []
+      selector:
+        action:
+    quadruple_press_actions:
+      name: "4 presses"
+      default: []
+      selector:
+        action:
+    press_delay:
+      name: "Delay between presses"
+      description: >-
+        Maximum pause between two presses of the same sequence. Not used when the
+        2, 3 and 4 presses actions are all empty (the light toggles at once).
+      default: 600
+      selector:
+        number:
+          min: 100
+          max: 3000
+          step: 50
+          unit_of_measurement: ms
+
+# A single run counts the whole sequence: further presses are consumed by
+# wait_for_trigger, so their refused new run must stay silent.
+mode: single
+max_exceeded: silent
+
+triggers: !input press_triggers
+
+variables:
+  double_press: !input double_press_actions
+  triple_press: !input triple_press_actions
+  quadruple_press: !input quadruple_press_actions
+
+actions:
+  - if:
+      - condition: template
+        value_template: >-
+          {{ (double_press | count) + (triple_press | count)
+             + (quadruple_press | count) == 0 }}
+    then:
+      - action: light.toggle
+        target: !input light_target
+    else:
+      # repeat.index is the press count once the wait times out. Acting inside
+      # the loop avoids carrying a counter variable out of it.
+      - repeat:
+          sequence:
+            - wait_for_trigger: !input press_triggers
+              timeout:
+                milliseconds: !input press_delay
+            - if:
+                - condition: template
+                  value_template: "{{ not wait.completed }}"
+              then:
+                - choose:
+                    - conditions:
+                        - condition: template
+                          value_template: "{{ repeat.index == 1 }}"
+                      sequence:
+                        - action: light.toggle
+                          target: !input light_target
+                    - conditions:
+                        - condition: template
+                          value_template: "{{ repeat.index == 2 }}"
+                      sequence: !input double_press_actions
+                    - conditions:
+                        - condition: template
+                          value_template: "{{ repeat.index == 3 }}"
+                      sequence: !input triple_press_actions
+                    - conditions:
+                        - condition: template
+                          value_template: "{{ repeat.index == 4 }}"
+                      sequence: !input quadruple_press_actions
+          until:
+            - condition: template
+              value_template: "{{ not wait.completed }}"

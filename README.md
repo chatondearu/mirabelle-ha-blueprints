@@ -18,6 +18,7 @@ A collection of custom blueprints for Home Assistant.
 - [[CDA] 🏷️ NFC Tag → Disarm Alarm](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fgithub.com%2Fchatondearu%2Fmirabelle-ha-blueprints%2Fblob%2Fmain%2Fblueprints%2Fautomations%2Fnfc-disarm.yaml)
 - [[CDA] 🔔 Scheduled Bell Sound](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fgithub.com%2Fchatondearu%2Fmirabelle-ha-blueprints%2Fblob%2Fmain%2Fblueprints%2Fautomations%2Fscheduled_bell_sound.yaml)
 - [[CDA] 💡 Presence Based Lighting](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fgithub.com%2Fchatondearu%2Fmirabelle-ha-blueprints%2Fblob%2Fmain%2Fblueprints%2Fautomations%2Fpresence_based_lighting.yaml)
+- [[CDA] 🔘 Detached Switch → Light (multi-press)](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fgithub.com%2Fchatondearu%2Fmirabelle-ha-blueprints%2Fblob%2Fmain%2Fblueprints%2Fautomations%2Fdetached-switch-light.yaml)
 - [[CDA] 🛋️ Living Area Adaptive Lighting](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fgithub.com%2Fchatondearu%2Fmirabelle-ha-blueprints%2Fblob%2Fmain%2Fblueprints%2Fautomations%2Fliving-area-adaptive-lighting.yaml)
 - [[CDA] 🛋️ Living Area Lighting Hub](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fgithub.com%2Fchatondearu%2Fmirabelle-ha-blueprints%2Fblob%2Fmain%2Fblueprints%2Fautomations%2Fliving-area-lighting-hub.yaml)
 - [[CDA] 🪟 Cover Control](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fgithub.com%2Fchatondearu%2Fmirabelle-ha-blueprints%2Fblob%2Fmain%2Fblueprints%2Fautomations%2Fcover_control.yaml)
@@ -55,6 +56,7 @@ https://github.com/chatondearu/mirabelle-ha-blueprints/blob/main/blueprints/auto
 https://github.com/chatondearu/mirabelle-ha-blueprints/blob/main/blueprints/automations/nfc-disarm.yaml
 https://github.com/chatondearu/mirabelle-ha-blueprints/blob/main/blueprints/automations/scheduled_bell_sound.yaml
 https://github.com/chatondearu/mirabelle-ha-blueprints/blob/main/blueprints/automations/presence_based_lighting.yaml
+https://github.com/chatondearu/mirabelle-ha-blueprints/blob/main/blueprints/automations/detached-switch-light.yaml
 https://github.com/chatondearu/mirabelle-ha-blueprints/blob/main/blueprints/automations/living-area-adaptive-lighting.yaml
 https://github.com/chatondearu/mirabelle-ha-blueprints/blob/main/blueprints/automations/cover_control.yaml
 https://github.com/chatondearu/mirabelle-ha-blueprints/blob/main/blueprints/automations/cover_solar_thermal_optimization.yaml
@@ -175,6 +177,13 @@ Automatically control lights based on presence detection with configurable delay
 
 [View Documentation](docs/presence_based_lighting.md)
 
+### Detached Switch → Light
+
+[CDA] 🔘 Detached Switch → Light (multi-press)
+Toggle a connected light from a wall switch on a detach-relay module, with custom actions on 2, 3 and 4 presses.
+
+[View Documentation](docs/detached-switch-light.md)
+
 ### Living Area Adaptive Lighting
 
 [CDA] 🛋️ Living Area Adaptive Lighting
@@ -277,6 +286,7 @@ mirabelle-ha-blueprints/
 │   ├── automations/
 │   │   ├── scheduled_bell_sound.yaml
 │   │   ├── presence_based_lighting.yaml
+│   │   ├── detached-switch-light.yaml
 │   │   ├── living-area-adaptive-lighting.yaml
 │   │   ├── cover_control.yaml
 │   │   ├── cover_solar_thermal_optimization.yaml
@@ -299,6 +309,7 @@ mirabelle-ha-blueprints/
 │   ├── play_sound_with_volume_control.md
 │   ├── create_schedule.md
 │   ├── presence_based_lighting.md
+│   ├── detached-switch-light.md
 │   ├── living-area-adaptive-lighting.md
 │   ├── cover_solar_thermal_optimization.md
 │   ├── reversible-split-thermostat.md
